@@ -69,7 +69,7 @@ the widget → Settings → **Rotate Secret Key**.
 
 ## Analytics: Google Tag Manager (+ GA4 inside it)
 
-`GTM_CONTAINER_ID` in `src/lib/env.ts` (now `GTM-TLGSS4VB`; empty = no analytics at all). Every page
+`GTM_CONTAINER_ID` in `src/lib/env.ts` (now `GTM-NV8C66SM`; empty = no analytics at all). Every page
 shows a consent banner (texts: admin → settings → «Банер згоди на cookie»); GTM loads only after
 «Accept», with Consent Mode v2 `analytics_storage: granted`, advertising denied. The footer has
 «Cookie settings»; declining later removes the `_ga*` cookies. The CSP allows only Google's tag

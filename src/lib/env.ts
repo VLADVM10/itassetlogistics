@@ -17,4 +17,4 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGAxJnq_ofonLjSx';
  * Empty: no tags, no cookie banner, no Google hosts in the CSP. When set, GTM loads only after the
  * visitor accepts analytics cookies in the banner (src/components/CookieConsent.astro).
  */
-export const GTM_CONTAINER_ID = 'GTM-TLGSS4VB';
+export const GTM_CONTAINER_ID = 'GTM-NV8C66SM';
