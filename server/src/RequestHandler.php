@@ -7,7 +7,7 @@ namespace ItAssetLogistics;
  * POST /api/request.php, in the order of spec section 9:
  * method, Origin, rate limit, honeypot → Turnstile → field validation → journal → email → 200.
  *
- * Responses: 200 {"ok":true} only when the request is saved and the email is accepted by SMTP;
+ * Responses: 200 {"ok":true} only when the request is saved and the email is accepted (SMTP, or hosting mail as fallback);
  * 422 {"ok":false,"errors":{field:code}}; 400 anti-spam or malformed; 403 foreign origin;
  * 405 not POST; 413 too large; 429 rate limit; 500 internal (incl. mail failure).
  */

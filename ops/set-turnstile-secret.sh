@@ -33,7 +33,8 @@ cp -p config.php "config.php.bak-$(date +%Y%m%d-%H%M%S)"
 SECRET="$SECRET" $PHP -r '
   $f = "config.php";
   $s = file_get_contents($f);
-  $s = preg_replace("/(\"turnstile_secret\"\s*=>\s*)\"[^\"]*\"/", "\${1}" . var_export(getenv("SECRET"), true), $s, 1, $a);
+  # the value is "..." in config.example.php and \x27...\x27 after this script has written it once (var_export)
+  $s = preg_replace("/(\"turnstile_secret\"\s*=>\s*)(?:\"[^\"]*\"|\x27(?:[^\x27\\\\]|\\\\.)*\x27)/", "\${1}" . var_export(getenv("SECRET"), true), $s, 1, $a);
   $s = preg_replace("/(\"turnstile_hostnames\"\s*=>\s*)\[[^\]]*\]/", "\${1}[\"itassetlogistics.com\", \"www.itassetlogistics.com\"]", $s, 1, $b);
   if ($a !== 1 || $b !== 1) { fwrite(STDERR, "У config.php не знайдено рядки turnstile_secret / turnstile_hostnames.\n"); exit(1); }
   file_put_contents($f, $s);

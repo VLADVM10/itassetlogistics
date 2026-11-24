@@ -22,7 +22,8 @@ cp -p config.php "config.php.bak-$(date +%Y%m%d-%H%M%S)"
 PW="$PW" $PHP -r '
   $f = "config.php";
   $s = file_get_contents($f);
-  $s = preg_replace("/(\"password\"\s*=>\s*)\"[^\"]*\"/", "\${1}" . var_export(getenv("PW"), true), $s, 1, $n);
+  # the value is "..." in config.example.php and \x27...\x27 after this script has written it once (var_export)
+  $s = preg_replace("/(\"password\"\s*=>\s*)(?:\"[^\"]*\"|\x27(?:[^\x27\\\\]|\\\\.)*\x27)/", "\${1}" . var_export(getenv("PW"), true), $s, 1, $n);
   if ($n !== 1) { fwrite(STDERR, "У config.php не знайдено рядок password.\n"); exit(1); }
   file_put_contents($f, $s);
 '
@@ -37,5 +38,5 @@ $PHP -r '
   $m->Host = $c["host"]; $m->Port = $c["port"]; $m->SMTPSecure = $c["secure"];
   $m->SMTPAuth = true; $m->Username = $c["username"]; $m->Password = $c["password"];
   try { $m->smtpConnect(); $m->smtpClose(); echo "Готово: пароль збережено, SMTP-сервер його прийняв.\n"; }
-  catch (Throwable $e) { echo "Пароль збережено, але SMTP-сервер його не прийняв: ", $m->ErrorInfo, "\n"; exit(2); }
+  catch (Throwable $e) { echo "Пароль збережено, але SMTP-сервер його не прийняв: ", $m->ErrorInfo ?: $e->getMessage(), "\n"; exit(2); }
 '

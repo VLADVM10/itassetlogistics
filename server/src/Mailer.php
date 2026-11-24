@@ -8,6 +8,12 @@ use PHPMailer\PHPMailer\PHPMailer;
 /**
  * The request email (spec section 9): to the address from config.php, from the domain mailbox,
  * Reply-To the applicant. Plain text and simple HTML; no secrets or request headers.
+ *
+ * Sent through the mailbox's SMTP server. If that fails (e.g. the mailbox password was changed and
+ * config.php still has the old one), the same email goes through the hosting's own mail (PHP
+ * mail(), envelope sender = the mailbox, the server's IP is in the domain's SPF), so a request is
+ * never lost; the SMTP error is still written to the PHP log. `mail_fallback => false` in
+ * config.php turns this off.
  */
 final class Mailer
 {
@@ -64,7 +70,17 @@ final class Mailer
         if ($mail->Host === '') {
             throw new \RuntimeException('SMTP host not configured');
         }
-        $mail->send();
+        try {
+            $mail->send();
+        } catch (\Throwable $smtpError) {
+            if (($this->config['mail_fallback'] ?? true) === false) {
+                throw $smtpError;
+            }
+            error_log('request #' . $id . ': SMTP failed (' . $mail->ErrorInfo . '), sending via hosting mail');
+            $mail->isMail();
+            $mail->Sender = $from;
+            $mail->send();
+        }
     }
 
     /**

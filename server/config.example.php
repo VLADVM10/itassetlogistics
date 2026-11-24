@@ -28,6 +28,8 @@ return [
     ],
     // 'smtp' in production. 'file' saves each email to data/outbox/ instead of sending: tests only.
     'mail_transport' => 'smtp',
+    // If SMTP fails (wrong password, server down), send through the hosting's own mail instead.
+    'mail_fallback' => true,
 
     // Random string (e.g. `openssl rand -hex 32`); makes stored IP hashes useless elsewhere.
     'ip_salt' => '',
