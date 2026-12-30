@@ -145,6 +145,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': graph };
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content={CSP} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {/* Google Business Profile: website ownership check; keep it, removing the tag can drop the verification */}
+    <meta name="business-profile-verification" content="bserF1tmniL_U5KAgSSrh32miMHJOnTi2xp0OFkGlP8" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{seo.title}</title>
     {seo.description && <meta name="description" content={seo.description} />}
